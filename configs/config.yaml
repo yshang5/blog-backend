@@ -1,0 +1,39 @@
+# 应用配置
+app:
+  name: "blog-backend"
+  version: "1.0.0"
+  mode: "debug"  # debug, release, test
+
+# 服务器配置
+server:
+  port: 8080
+  host: "localhost"
+
+# 数据库配置
+database:
+  driver: "mysql"
+  host: "localhost"
+  port: 3306
+  username: "root"
+  password: "sly904107"
+  dbname: "blog_db"
+  charset: "utf8mb4"
+  parse_time: true
+  loc: "Local"
+  max_idle_conns: 10    # 最大空闲连接数
+  max_open_conns: 100   # 最大打开连接数
+  conn_max_lifetime: 3600  # 连接最大生命周期（秒）
+
+# JWT配置
+jwt:
+  secret: "mysecret"  # 生产环境务必修改！
+  expire_hours: 24  # Token过期时间（小时）
+  issuer: "blog-backend"
+
+# 日志配置
+log:
+  level: "debug"  # debug, info, warn, error
+  format: "json"  # json, text
+  output: "stdout"  # stdout, file
+  file_path: "logs/app.log"
+
